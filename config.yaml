@@ -1,0 +1,55 @@
+# Default benchmark configuration.
+# Override on the CLI: `python -m src.main benchmark --config config.yaml`
+
+backend: llama_cpp                      # llama_cpp | ollama
+model_path: "/models/gemma-3-270m.gguf" # for llama_cpp; for ollama use model_name below
+model_name: "gemma3:270m"               # used by the ollama backend
+
+# Per-worker llama_cpp options (ignored by ollama)
+llama_cpp:
+  n_ctx: 2048
+  n_gpu_layers: -1        # -1 = offload all layers to GPU
+  n_batch: 256
+  n_threads: 4
+  flash_attn: true
+  verbose: false
+
+# Ollama options (ignored by llama_cpp)
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  keep_alive: "10m"
+
+prompt_file: "prompts/basic.txt"
+
+generation:
+  max_tokens: 128
+  temperature: 0.2
+  top_p: 0.9
+
+swarm:
+  workers: [1, 2, 4, 8, 16]
+  prompts_per_worker: 5
+  concurrent_requests_per_worker: 1
+  warmup_prompts: 1                # one warmup per worker, not counted
+  worker_ready_timeout_s: 120
+  request_timeout_s: 180
+
+performance_thresholds:
+  interactive:
+    max_first_token_latency_s: 2
+    min_tokens_per_second: 20
+  usable:
+    max_first_token_latency_s: 5
+    min_tokens_per_second: 10
+
+gpu:
+  strategy: "auto"                 # auto | round_robin | pin
+  allow_multi_model_per_gpu: true
+  per_worker_vram_budget_mb: null  # null = no enforcement, just observe
+  pin:                             # used when strategy=pin; index = worker idx
+    - 0
+
+output:
+  results_dir: "results"
+  reports_dir: "reports"
+  tag: null                        # appended to filenames; null = timestamp only

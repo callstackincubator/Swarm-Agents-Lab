@@ -1,0 +1,8 @@
+Explain in one paragraph what a transistor is and how it works.
+Write a haiku about a thunderstorm at sea.
+List five concrete steps to debug a slow Python program.
+Translate the following sentence to French: "The quick brown fox jumps over the lazy dog."
+Summarize the plot of Hamlet in three sentences.
+What is the difference between TCP and UDP? Answer concisely.
+Give me a one-line bash command to find the ten largest files under /var/log.
+Describe how a Bloom filter works and one trade-off it makes.

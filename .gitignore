@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Local secrets / env
+.env
+.env.*
+
+# Benchmark outputs
+results/*.json
+results/*.csv
+results/_worker_logs/
+reports/*.md
+!results/.gitkeep
+!reports/.gitkeep
+
+# Models — never commit weights
+models/
+*.gguf
+*.bin
+*.safetensors
